@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>記事詳細 | 株式会社 継</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&family=Shippori+Antique+B1&family=Zen+Old+Mincho:wght@400;700&display=swap"
+        rel="stylesheet">
+    <style>
+        /* --- 共通CSS --- */
+        :root {
+            --color-main: #0D1B2A;
+            --color-base: #F5F5F3;
+            --color-accent: #A8A29E;
+            --color-gold: #C5A059;
+            --color-text: #333333;
+            --color-white: #FFFFFF;
+            --font-serif: "Zen Old Mincho", serif;
+            --font-sans: "Shippori Antique B1", sans-serif;
+            --font-en: "Lato", sans-serif;
+            --easing: cubic-bezier(0.25, 1, 0.5, 1);
+            --header-height: 80px;
+        }
+
+        body {
+            background: var(--color-base);
+            color: var(--color-text);
+            font-family: var(--font-sans);
+            margin: 0;
+            line-height: 1.8;
+            letter-spacing: 0.05em;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+            transition: 0.3s;
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+            vertical-align: bottom;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        .fade-up {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 1s var(--easing);
+        }
+
+        .fade-up.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* ヘッダー */
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            height: var(--header-height);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            background: rgba(13, 27, 42, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 0 40px;
+            box-sizing: border-box;
+        }
+
+        .header-logo img {
+            height: 50px;
+            width: auto;
+        }
+
+        .nav-menu {
+            display: flex;
+            align-items: center;
+        }
+
+        .nav-item {
+            color: #fff;
+            font-family: var(--font-en);
+            font-size: 13px;
+            margin-left: 32px;
+            text-align: center;
+            line-height: 1.2;
+        }
+
+        .nav-item:hover {
+            color: var(--color-gold);
+        }
+
+        .nav-sub {
+            display: block;
+            font-size: 10px;
+            opacity: 0.7;
+            margin-top: 4px;
+            font-family: var(--font-sans);
+        }
+
+        .btn-cv {
+            background: linear-gradient(45deg, var(--color-gold), #D4AF37);
+            color: #fff;
+            padding: 12px 30px;
+            margin-left: 32px;
+            font-size: 13px;
+            border-radius: 2px;
+        }
+
+        .hamburger {
+            display: none;
+        }
+
+        /* --- 記事詳細専用CSS --- */
+        .article-header {
+            padding: 180px 0 80px;
+            text-align: center;
+            background: #fff;
+        }
+
+        .article-meta {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            align-items: center;
+            margin-bottom: 20px;
+            font-family: var(--font-en);
+            font-size: 14px;
+            color: #888;
+        }
+
+        .article-cat {
+            background: var(--color-main);
+            color: #fff;
+            padding: 4px 12px;
+            font-size: 11px;
+            letter-spacing: 0.1em;
+        }
+
+        .article-title {
+            font-family: var(--font-serif);
+            font-size: 32px;
+            line-height: 1.5;
+            max-width: 800px;
+            margin: 0 auto;
+            color: var(--color-main);
+        }
+
+        .article-thumb {
+            width: 100%;
+            height: 500px;
+            object-fit: cover;
+            margin-top: 60px;
+        }
+
+        .article-body {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 80px 24px;
+            font-size: 16px;
+            line-height: 2;
+        }
+
+        .article-body h2 {
+            font-family: var(--font-serif);
+            font-size: 24px;
+            color: var(--color-main);
+            border-bottom: 2px solid var(--color-gold);
+            padding-bottom: 15px;
+            margin-top: 60px;
+            margin-bottom: 30px;
+        }
+
+        .article-body h3 {
+            font-size: 20px;
+            font-weight: bold;
+            margin-top: 40px;
+            margin-bottom: 20px;
+            position: relative;
+            padding-left: 15px;
+        }
+
+        .article-body h3::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 5px;
+            width: 4px;
+            height: 20px;
+            background: var(--color-main);
+        }
+
+        .article-body p {
+            margin-bottom: 30px;
+            text-align: justify;
+        }
+
+        .article-body blockquote {
+            background: #f9f9f9;
+            padding: 30px;
+            margin: 40px 0;
+            border-left: 4px solid #ddd;
+            font-style: italic;
+            color: #666;
+        }
+
+        .article-body img {
+            margin: 40px 0;
+            width: 100%;
+            border-radius: 4px;
+        }
+
+        /* 関連記事 */
+        .related-area {
+            background: #fff;
+            padding: 100px 0;
+            border-top: 1px solid #eee;
+        }
+
+        .related-title {
+            text-align: center;
+            font-family: var(--font-en);
+            font-size: 24px;
+            color: var(--color-main);
+            margin-bottom: 60px;
+            letter-spacing: 0.1em;
+        }
+
+        .column-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+        }
+
+        .column-card:hover .column-title {
+            color: var(--color-gold);
+        }
+
+        .column-img {
+            height: 200px;
+            position: relative;
+            overflow: hidden;
+            margin-bottom: 20px;
+        }
+
+        .column-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+
+        .column-card:hover .column-img img {
+            transform: scale(1.1);
+        }
+
+        .column-cat {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            background: var(--color-main);
+            color: #fff;
+            font-size: 10px;
+            padding: 4px 10px;
+            font-family: var(--font-en);
+        }
+
+        .column-date {
+            font-family: var(--font-en);
+            font-size: 12px;
+            color: #888;
+            display: block;
+            margin-bottom: 8px;
+        }
+
+        .column-title {
+            font-size: 16px;
+            line-height: 1.6;
+            font-weight: 700;
+            transition: color 0.3s;
+        }
+
+        /* フッター */
+        footer {
+            background: #08111a;
+            color: #fff;
+        }
+
+        .footer-main {
+            padding: 60px 24px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr;
+            gap: 40px;
+        }
+
+        .footer-logo img {
+            width: 150px;
+            margin-bottom: 20px;
+        }
+
+        .footer-nav-list li {
+            margin-bottom: 12px;
+        }
+
+        .footer-nav-list a {
+            font-size: 13px;
+            opacity: 0.7;
+        }
+
+        .footer-nav-list a:hover {
+            opacity: 1;
+            color: var(--color-gold);
+        }
+
+        .copyright-area {
+            padding: 20px;
+            text-align: center;
+            font-size: 11px;
+            opacity: 0.4;
+            font-family: var(--font-en);
+        }
+
+        /* スマホ対応 */
+        @media screen and (max-width: 768px) {
+            header {
+                padding: 0 20px;
+            }
+
+            .header-logo img {
+                height: 40px;
+            }
+
+            .hamburger {
+                display: block;
+                position: relative;
+                z-index: 1100;
+                width: 30px;
+                height: 24px;
+                border: none;
+                background: transparent;
+                padding: 0;
+                cursor: pointer;
+            }
+
+            .hamburger span {
+                position: absolute;
+                left: 0;
+                width: 100%;
+                height: 2px;
+                background-color: #fff;
+                transition: 0.4s;
+            }
+
+            .hamburger span:nth-child(1) {
+                top: 0;
+            }
+
+            .hamburger span:nth-child(2) {
+                top: 11px;
+            }
+
+            .hamburger span:nth-child(3) {
+                bottom: 0;
+            }
+
+            .hamburger.active span:nth-child(1) {
+                transform: translateY(11px) rotate(45deg);
+            }
+
+            .hamburger.active span:nth-child(2) {
+                opacity: 0;
+            }
+
+            .hamburger.active span:nth-child(3) {
+                transform: translateY(-11px) rotate(-45deg);
+            }
+
+            .nav-menu {
+                position: fixed;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100vh;
+                background: var(--color-main);
+                flex-direction: column;
+                justify-content: center;
+                align-items: center;
+                gap: 40px;
+                z-index: 1050;
+                opacity: 0;
+                visibility: hidden;
+                transition: 0.4s;
+                padding-right: 0;
+            }
+
+            .nav-menu.active {
+                opacity: 1;
+                visibility: visible;
+            }
+
+            .nav-item {
+                margin-left: 0;
+                font-size: 18px;
+                display: block;
+            }
+
+            .btn-cv {
+                margin-left: 0;
+            }
+
+            .article-title {
+                font-size: 24px;
+            }
+
+            .article-thumb {
+                height: 250px;
+            }
+
+            .column-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .container {
+                padding: 0 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <a href="index.html" class="header-logo"><img src="image_3.png" alt="継 KEI Inc."></a>
+        <button class="hamburger" id="hamburger-btn"><span></span><span></span><span></span></button>
+        <nav class="nav-menu" id="nav-menu">
+            <a href="philosophy.html" class="nav-item">Philosophy<span class="nav-sub">理念</span></a>
+            <a href="service.html" class="nav-item">Service<span class="nav-sub">事業内容</span></a>
+            <a href="works.html" class="nav-item">Works<span class="nav-sub">実績</span></a>
+            <a href="company.html" class="nav-item">Company<span class="nav-sub">会社概要</span></a>
+            <a href="contact.html" class="btn-cv">無料経営診断</a>
+        </nav>
+    </header>
+
+    <article>
+        <div class="article-header">
+            <div class="container fade-up">
+                <div class="article-meta">
+                    <span class="article-date" id="js-date">...</span>
+                    <span class="article-cat" id="js-cat">...</span>
+                </div>
+                <h1 class="article-title" id="js-title">Loading...</h1>
+                <img src="" alt="アイキャッチ" class="article-thumb" id="js-thumb">
+            </div>
+        </div>
+
+        <div class="article-body" id="js-body">
+        </div>
+
+        <div style="text-align:center; margin-top:60px;">
+            <a href="contact.html" class="btn-cv" style="margin:0; display:inline-block;">無料経営診断を申し込む</a>
+        </div>
+    </article>
+
+    <section class="related-area">
+        <div class="container">
+            <h2 class="related-title">RECOMMENDED</h2>
+            <div class="column-grid">
+                <article class="column-card"><a href="journal-detail.html?id=2">
+                        <div class="column-img"><img
+                                src="https://images.unsplash.com/photo-1551882547-ff40c63fe5fa?q=80&w=2070"
+                                alt="Img"><span class="column-cat">MARKETING</span></div><span
+                            class="column-date">2025.10.12</span>
+                        <h3 class="column-title">インバウンド富裕層は何を求めているか？欧米豪の旅行者が「また来たい」と思う体験の設計論</h3>
+                    </a></article>
+                <article class="column-card"><a href="journal-detail.html?id=3">
+                        <div class="column-img"><img
+                                src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?q=80&w=1974"
+                                alt="Img"><span class="column-cat">MANAGEMENT</span></div><span
+                            class="column-date">2025.09.28</span>
+                        <h3 class="column-title">【若手経営者向け】銀行融資を成功させる事業計画書の書き方と、金融機関が見ているポイント</h3>
+                    </a></article>
+                <article class="column-card"><a href="journal-detail.html?id=4">
+                        <div class="column-img"><img
+                                src="https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?q=80&w=2000"
+                                alt="Img"><span class="column-cat">DESIGN</span></div><span
+                            class="column-date">2025.09.15</span>
+                        <h3 class="column-title">「映える」だけでは意味がない。リピート率を高めるための客室動線と照明計画の極意</h3>
+                    </a></article>
+            </div>
+            <div style="text-align:center; margin-top:60px;">
+                <a href="index.html#journal-section"
+                    style="border-bottom:1px solid #333; font-size:14px; padding-bottom:5px;">JOURNAL一覧に戻る</a>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-main container">
+            <div class="footer-grid">
+                <div>
+                    <div class="footer-logo"><img src="image_3.png" alt="継"></div>
+                    <p style="font-size:14px; font-weight:bold;">株式会社 継（KEI Inc.）</p>
+                    <p style="font-size:13px; opacity:0.7;">〒100-0005 東京都千代田区丸の内1-1-1</p>
+                </div>
+                <div>
+                    <p style="color:var(--color-gold); font-size:12px; margin-bottom:15px; letter-spacing:1px;">MENU</p>
+                    <ul class="footer-nav-list" style="padding:0; list-style:none;">
+                        <li><a href="philosophy.html">Philosophy</a></li>
+                        <li><a href="service.html">Service</a></li>
+                        <li><a href="works.html">Works</a></li>
+                        <li><a href="company.html">Company</a></li>
+                        <li><a href="recruit.html">Recruit</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <p style="color:var(--color-gold); font-size:12px; margin-bottom:15px; letter-spacing:1px;">SUPPORT
+                    </p>
+                    <ul class="footer-nav-list" style="padding:0; list-style:none;">
+                        <li><a href="contact.html">Contact</a></li>
+                        <li><a href="privacy.html">Privacy Policy</a></li>
+                        <li><a href="sitemap.html">Site Map</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        <div class="copyright-area">
+            <p>© 2025 KEI Inc. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        const hamburger = document.getElementById('hamburger-btn');
+        const navMenu = document.getElementById('nav-menu');
+        hamburger.addEventListener('click', () => { hamburger.classList.toggle('active'); navMenu.classList.toggle('active'); });
+
+        // --- 記事データ (擬似データベース) ---
+        const articles = {
+            1: {
+                cat: "STRATEGY", date: "2025.10.20",
+                title: "「安売り」から脱却するために。老舗旅館が最初に見直すべき3つのコスト構造",
+                img: "https://images.unsplash.com/photo-1565557623262-b51c2513a641?q=80&w=2071",
+                body: `<p>日本の宿泊業界において、長年の課題とされている「低収益体質」。特に地方の老舗旅館においては、歴史的価値があるにも関わらず、過度な価格競争に巻き込まれ、疲弊しているケースが後を絶ちません。</p><h2>1. OTA手数料への過度な依存からの脱却</h2><p>多くの旅館が、集客の大部分をOTAに依存しています。しかし、10%〜15%の手数料は利益を大きく圧迫します。</p><blockquote>"自社サイトからの直販比率を30%まで引き上げるだけで、営業利益率は劇的に改善する。"</blockquote><p>公式サイト限定のプラン作成や、SNSを活用したファン作りにより、手数料のかからない「指名買い」のお客様を増やすことが第一歩です。</p><h2>2. 料理の原価率と廃棄ロスの見直し</h2><p>品数を絞り込み、一品一品のクオリティを高めることで、原価率は適正化され、同時に厨房オペレーションの負担も軽減されます。</p>`
+            },
+            2: {
+                cat: "MARKETING", date: "2025.10.12",
+                title: "インバウンド富裕層は何を求めているか？欧米豪の旅行者が「また来たい」と思う体験の設計論",
+                img: "https://images.unsplash.com/photo-1551882547-ff40c63fe5fa?q=80&w=2070",
+                body: `<p>円安の影響もあり、欧米豪からの観光客が急増しています。彼らが求めているのは、単なる「宿泊」ではなく、その土地でしか味わえない「本物の体験」です。</p><h2>1. ローカルとの接続</h2><p>地域のお祭りへの参加、農家での収穫体験など、地元の人々の生活に触れるコンテンツが非常に高く評価されます。</p><h2>2. プライバシーと快適性</h2><p>伝統的な和室の良さを残しつつ、ベッドや専用バスルームなどの快適な設備を整えることが、長期滞在を促す鍵となります。</p>`
+            },
+            3: {
+                cat: "MANAGEMENT", date: "2025.09.28",
+                title: "【若手経営者向け】銀行融資を成功させる事業計画書の書き方と、金融機関が見ているポイント",
+                img: "https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?q=80&w=1974",
+                body: `<p>リニューアルには多額の資金が必要です。銀行融資を引き出すために最も重要なのは、「実現可能性の高い返済計画」です。</p><h2>根拠のある数字を作る</h2><p>「なんとなく売上が上がる」では通用しません。近隣の競合データ、Webアクセス解析、既存顧客へのアンケートなど、客観的なデータを元に売上予測を立てましょう。</p>`
+            },
+            4: {
+                cat: "DESIGN", date: "2025.09.15",
+                title: "「映える」だけでは意味がない。リピート率を高めるための客室動線と照明計画の極意",
+                img: "https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?q=80&w=2000",
+                body: `<p>SNSでの拡散を狙った「映える」デザインは集客に有効ですが、リピートに繋がるのは「使い心地」です。</p><h2>コンセントの位置ひとつで満足度は変わる</h2><p>ベッドサイドの充電環境、洗面台の照明の明るさなど、実際に宿泊するお客様の行動をシミュレーションした設計が必要です。</p>`
+            },
+            5: {
+                cat: "FOOD", date: "2025.09.01",
+                title: "地域の食文化を武器にする。ガストロノミーツーリズムに対応した夕食メニュー開発フロー",
+                img: "https://images.unsplash.com/photo-1559339352-11d035aa65de?q=80&w=1974",
+                body: `<p>「食」を目的に旅をするガストロノミーツーリズムが注目されています。</p><h2>地産地消のストーリー</h2><p>単に地元の食材を使うだけでなく、「なぜこの食材なのか」「誰が作ったのか」というストーリーをメニューブックや接客で伝えることが付加価値となります。</p>`
+            },
+            6: {
+                cat: "DX/IT", date: "2025.08.20",
+                title: "人手不足を嘆く前に。月額5万円から始められる「旅館DX」おすすめツール5選",
+                img: "https://images.unsplash.com/photo-1574617887702-8a9d15024d26?q=80&w=2070",
+                body: `<p>ITツールの導入は、決して大掛かりな投資ばかりではありません。</p><h2>1. クラウド型PMS</h2><p>サーバー設置型からクラウド型に移行することで、どこからでも予約状況を確認でき、フロント業務の負担を軽減できます。</p><h2>2. チャットツールの活用</h2><p>インカムや内線電話ではなく、チャットツールで情報を共有することで、言った言わないのトラブルを防ぎ、業務効率を向上させます。</p>`
+            }
+        };
+
+        // --- コンテンツ書き換え処理 ---
+        window.addEventListener('load', () => {
+            // URLからパラメータ(?id=1)を取得
+            const urlParams = new URLSearchParams(window.location.search);
+            const id = urlParams.get('id') || 1; // 指定がなければID:1を表示
+
+            const data = articles[id];
+            if (data) {
+                document.getElementById('js-cat').innerText = data.cat;
+                document.getElementById('js-date').innerText = data.date;
+                document.getElementById('js-title').innerText = data.title;
+                document.getElementById('js-thumb').src = data.img;
+                document.getElementById('js-body').innerHTML = data.body;
+            }
+        });
+
+        // スクロールアニメーション
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => { if (entry.isIntersecting) { entry.target.classList.add('active'); } });
+        });
+        document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+    </script>
+</body>
+
+</html>

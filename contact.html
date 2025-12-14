@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>お問い合わせ | 株式会社 継</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&family=Shippori+Antique+B1&family=Zen+Old+Mincho:wght@400;700&display=swap"
+        rel="stylesheet">
+    <style>
+        /* --- 共通CSS --- */
+        :root {
+            --color-main: #0D1B2A;
+            --color-base: #F5F5F3;
+            --color-accent: #A8A29E;
+            --color-gold: #C5A059;
+            --color-text: #333333;
+            --color-white: #FFFFFF;
+            --color-red: #9A2020;
+            --font-serif: "Zen Old Mincho", serif;
+            --font-sans: "Shippori Antique B1", sans-serif;
+            --font-en: "Lato", sans-serif;
+            --easing: cubic-bezier(0.25, 1, 0.5, 1);
+            --header-height: 80px;
+        }
+
+        body {
+            background: var(--color-base);
+            color: var(--color-text);
+            font-family: var(--font-sans);
+            margin: 0;
+            line-height: 1.8;
+            letter-spacing: 0.05em;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+            transition: 0.3s;
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+            vertical-align: bottom;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        .fade-up {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 1s var(--easing);
+        }
+
+        .fade-up.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Header */
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            height: var(--header-height);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            background: rgba(13, 27, 42, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 0 40px;
+            box-sizing: border-box;
+        }
+
+        .header-logo img {
+            height: 50px;
+            width: auto;
+        }
+
+        .nav-menu {
+            display: flex;
+            align-items: center;
+        }
+
+        .nav-item {
+            color: #fff;
+            font-family: var(--font-en);
+            font-size: 13px;
+            margin-left: 32px;
+            text-align: center;
+            line-height: 1.2;
+        }
+
+        .nav-item:hover {
+            color: var(--color-gold);
+        }
+
+        .nav-sub {
+            display: block;
+            font-size: 10px;
+            opacity: 0.7;
+            margin-top: 4px;
+            font-family: var(--font-sans);
+        }
+
+        .btn-cv {
+            background: linear-gradient(45deg, var(--color-gold), #D4AF37);
+            color: #fff;
+            padding: 12px 30px;
+            margin-left: 32px;
+            font-size: 13px;
+            border-radius: 2px;
+        }
+
+        .hamburger {
+            display: none;
+        }
+
+        /* Page Header */
+        .page-header {
+            height: 350px;
+            background: #0D1B2A;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            margin-top: 0;
+        }
+
+        .page-header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(rgba(13, 27, 42, 0.6), rgba(13, 27, 42, 0.6)), url('https://images.unsplash.com/photo-1542051841857-5f90071e7989?q=80&w=2070');
+            background-size: cover;
+            background-position: center;
+            z-index: 0;
+        }
+
+        .page-title {
+            text-align: center;
+            color: #fff;
+            position: relative;
+            z-index: 1;
+        }
+
+        .page-title h1 {
+            font-family: var(--font-en);
+            font-size: 40px;
+            letter-spacing: 0.1em;
+            margin: 0;
+        }
+
+        .page-title span {
+            font-size: 14px;
+            font-family: var(--font-serif);
+            display: block;
+            margin-top: 10px;
+            opacity: 0.8;
+        }
+
+        /* Breadcrumb */
+        .breadcrumb {
+            padding: 20px 0;
+            font-size: 12px;
+            color: #888;
+            border-bottom: 1px solid #ddd;
+            margin-bottom: 80px;
+        }
+
+        .breadcrumb .container {
+            display: flex;
+            gap: 10px;
+        }
+
+        /* --- Contact Form CSS --- */
+        .page-content {
+            padding-bottom: 120px;
+        }
+
+        .form-group {
+            margin-bottom: 30px;
+        }
+
+        .form-group label {
+            display: block;
+            font-weight: bold;
+            margin-bottom: 10px;
+            color: var(--color-main);
+            font-size: 14px;
+        }
+
+        .required {
+            background: var(--color-red);
+            color: #fff;
+            font-size: 11px;
+            padding: 2px 6px;
+            border-radius: 2px;
+            margin-left: 8px;
+            vertical-align: middle;
+            font-weight: normal;
+        }
+
+        input[type="text"],
+        input[type="email"],
+        input[type="tel"],
+        textarea,
+        select {
+            width: 100%;
+            padding: 16px;
+            border: 1px solid #ddd;
+            background: #fff;
+            font-family: inherit;
+            font-size: 16px;
+            box-sizing: border-box;
+            border-radius: 0;
+            transition: border-color 0.3s, box-shadow 0.3s;
+        }
+
+        input:focus,
+        textarea:focus,
+        select:focus {
+            border-color: var(--color-main);
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(13, 27, 42, 0.1);
+        }
+
+        .form-submit {
+            text-align: center;
+            margin-top: 60px;
+        }
+
+        .btn-submit {
+            background: var(--color-main);
+            color: #fff;
+            border: none;
+            padding: 18px 80px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: 0.3s;
+            letter-spacing: 0.1em;
+            display: inline-block;
+        }
+
+        .btn-submit:hover {
+            background: var(--color-gold);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Footer */
+        footer {
+            background: #08111a;
+            color: #fff;
+        }
+
+        .footer-main {
+            padding: 60px 24px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr;
+            gap: 40px;
+        }
+
+        .footer-logo img {
+            width: 150px;
+            margin-bottom: 20px;
+        }
+
+        .footer-nav-list li {
+            margin-bottom: 12px;
+        }
+
+        .footer-nav-list a {
+            font-size: 13px;
+            opacity: 0.7;
+        }
+
+        .footer-nav-list a:hover {
+            opacity: 1;
+            color: var(--color-gold);
+        }
+
+        .copyright-area {
+            padding: 20px;
+            text-align: center;
+            font-size: 11px;
+            opacity: 0.4;
+            font-family: var(--font-en);
+        }
+
+        /* Mobile */
+        @media screen and (max-width: 768px) {
+            header {
+                padding: 0 20px;
+            }
+
+            .header-logo img {
+                height: 40px;
+            }
+
+            .hamburger {
+                display: block;
+                position: relative;
+                z-index: 1100;
+                width: 30px;
+                height: 24px;
+                border: none;
+                background: transparent;
+                padding: 0;
+                cursor: pointer;
+            }
+
+            .hamburger span {
+                position: absolute;
+                left: 0;
+                width: 100%;
+                height: 2px;
+                background-color: #fff;
+                transition: 0.4s;
+            }
+
+            .hamburger span:nth-child(1) {
+                top: 0;
+            }
+
+            .hamburger span:nth-child(2) {
+                top: 11px;
+            }
+
+            .hamburger span:nth-child(3) {
+                bottom: 0;
+            }
+
+            .hamburger.active span:nth-child(1) {
+                transform: translateY(11px) rotate(45deg);
+            }
+
+            .hamburger.active span:nth-child(2) {
+                opacity: 0;
+            }
+
+            .hamburger.active span:nth-child(3) {
+                transform: translateY(-11px) rotate(-45deg);
+            }
+
+            .nav-menu {
+                position: fixed;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100vh;
+                background: var(--color-main);
+                flex-direction: column;
+                justify-content: center;
+                align-items: center;
+                gap: 40px;
+                z-index: 1050;
+                opacity: 0;
+                visibility: hidden;
+                transition: 0.4s;
+                padding-right: 0;
+            }
+
+            .nav-menu.active {
+                opacity: 1;
+                visibility: visible;
+            }
+
+            .nav-item {
+                margin-left: 0;
+                font-size: 18px;
+                display: block;
+            }
+
+            .btn-cv {
+                margin-left: 0;
+            }
+
+            .page-header {
+                height: 250px;
+            }
+
+            .page-title h1 {
+                font-size: 30px;
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .btn-submit {
+                width: 100%;
+                padding: 18px 0;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <a href="index.html" class="header-logo"><img src="Gemini_Generated_Image_yl0p4myl0p4myl0p.jpg"
+                alt="継 KEI Inc."></a>
+        <button class="hamburger" id="hamburger-btn"><span></span><span></span><span></span></button>
+        <nav class="nav-menu" id="nav-menu">
+            <a href="philosophy.html" class="nav-item">Philosophy<span class="nav-sub">理念</span></a>
+            <a href="service.html" class="nav-item">Service<span class="nav-sub">事業内容</span></a>
+            <a href="works.html" class="nav-item">Works<span class="nav-sub">実績</span></a>
+            <a href="company.html" class="nav-item">Company<span class="nav-sub">会社概要</span></a>
+            <a href="contact.html" class="btn-cv">無料経営診断</a>
+        </nav>
+    </header>
+
+    <div class="page-header">
+        <div class="page-title">
+            <h1>CONTACT</h1><span>お問い合わせ</span>
+        </div>
+    </div>
+    <div class="breadcrumb">
+        <div class="container"><a href="index.html">TOP</a> > <span>Contact</span></div>
+    </div>
+
+    <div class="page-content">
+        <div class="container fade-up" style="max-width:800px;">
+            <p style="text-align:center; margin-bottom:60px; line-height: 2;">無料経営診断、コンサルティングのご依頼など、<br
+                    class="pc-only">お気軽にお問い合わせください。</p>
+
+            <form action="#" method="post">
+                <div class="form-group">
+                    <label for="company">会社名</label>
+                    <input type="text" id="company" name="company" placeholder="例）株式会社 継">
+                </div>
+
+                <div class="form-group">
+                    <label for="name">お名前 <span class="required">必須</span></label>
+                    <input type="text" id="name" name="name" required placeholder="例）葛城 慶">
+                </div>
+
+                <div class="form-group">
+                    <label for="email">メールアドレス <span class="required">必須</span></label>
+                    <input type="email" id="email" name="email" required placeholder="例）info@kei-inc.jp">
+                </div>
+
+                <div class="form-group">
+                    <label for="type">ご相談種別</label>
+                    <select id="type" name="type">
+                        <option value="無料経営診断について">無料経営診断について</option>
+                        <option value="コンサルティング依頼">コンサルティング依頼</option>
+                        <option value="取材・講演依頼">取材・講演依頼</option>
+                        <option value="その他">その他</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="message">お問い合わせ内容</label>
+                    <textarea id="message" name="message" rows="8" placeholder="ご自由にご記入ください"></textarea>
+                </div>
+
+                <div class="form-submit">
+                    <button type="submit" class="btn-submit">送 信 す る</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <footer>
+        <div class="footer-main container">
+            <div class="footer-grid">
+                <div>
+                    <div class="footer-logo"><img src="Gemini_Generated_Image_yl0p4myl0p4myl0p.jpg" alt="継"></div>
+                    <p style="font-size:14px; font-weight:bold;">株式会社 継（KEI Inc.）</p>
+                    <p style="font-size:13px; opacity:0.7;">〒100-0005 東京都千代田区丸の内1-1-1</p>
+                </div>
+                <div>
+                    <p style="color:var(--color-gold); font-size:12px; margin-bottom:15px; letter-spacing:1px;">MENU</p>
+                    <ul class="footer-nav-list" style="padding:0; list-style:none;">
+                        <li><a href="philosophy.html">Philosophy</a></li>
+                        <li><a href="service.html">Service</a></li>
+                        <li><a href="works.html">Works</a></li>
+                        <li><a href="company.html">Company</a></li>
+                        <li><a href="recruit.html">Recruit</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <p style="color:var(--color-gold); font-size:12px; margin-bottom:15px; letter-spacing:1px;">SUPPORT
+                    </p>
+                    <ul class="footer-nav-list" style="padding:0; list-style:none;">
+                        <li><a href="contact.html">Contact</a></li>
+                        <li><a href="privacy.html">Privacy Policy</a></li>
+                        <li><a href="sitemap.html">Site Map</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        <div class="copyright-area">
+            <p>© 2025 KEI Inc. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        const hamburger = document.getElementById('hamburger-btn');
+        const navMenu = document.getElementById('nav-menu');
+        hamburger.addEventListener('click', () => { hamburger.classList.toggle('active'); navMenu.classList.toggle('active'); });
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => { if (entry.isIntersecting) { entry.target.classList.add('active'); } });
+        });
+        document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+    </script>
+</body>
+
+</html>

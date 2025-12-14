@@ -1,0 +1,1209 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>株式会社 継 | KEI Inc. - 旅館・ホテル再生コンサルティング</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&family=Shippori+Antique+B1&family=Zen+Old+Mincho:wght@400;700&display=swap"
+        rel="stylesheet">
+    <style>
+        /* --- 共通設定 --- */
+        :root {
+            --color-main: #0D1B2A;
+            --color-base: #F5F5F3;
+            --color-accent: #A8A29E;
+            --color-gold: #C5A059;
+            --color-text: #333333;
+            --color-white: #FFFFFF;
+            --font-serif: "Zen Old Mincho", serif;
+            --font-sans: "Shippori Antique B1", sans-serif;
+            --font-en: "Lato", sans-serif;
+            --easing: cubic-bezier(0.25, 1, 0.5, 1);
+            --header-height: 80px;
+        }
+
+        body {
+            background: var(--color-base);
+            color: var(--color-text);
+            font-family: var(--font-sans);
+            margin: 0;
+            line-height: 1.8;
+            letter-spacing: 0.05em;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+            transition: 0.3s;
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+            vertical-align: bottom;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        .vertical-text {
+            writing-mode: vertical-rl;
+            text-orientation: upright;
+            letter-spacing: 0.2em;
+        }
+
+        .fade-up {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 1s var(--easing);
+        }
+
+        .fade-up.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* ヘッダー */
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            height: var(--header-height);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            transition: 0.4s;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 0 40px;
+            box-sizing: border-box;
+        }
+
+        header.scrolled {
+            background: rgba(13, 27, 42, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom-color: transparent;
+        }
+
+        .header-logo img {
+            height: 50px;
+            width: auto;
+        }
+
+        .nav-menu {
+            display: flex;
+            align-items: center;
+        }
+
+        .nav-item {
+            color: #fff;
+            font-family: var(--font-en);
+            font-size: 13px;
+            margin-left: 32px;
+            text-align: center;
+            line-height: 1.2;
+        }
+
+        .nav-item:hover {
+            color: var(--color-gold);
+        }
+
+        .nav-sub {
+            display: block;
+            font-size: 10px;
+            opacity: 0.7;
+            margin-top: 4px;
+            font-family: var(--font-sans);
+        }
+
+        .btn-cv {
+            background: linear-gradient(45deg, var(--color-gold), #D4AF37);
+            color: #fff;
+            padding: 12px 30px;
+            margin-left: 32px;
+            font-size: 13px;
+            border-radius: 2px;
+        }
+
+        .hamburger {
+            display: none;
+        }
+
+        /* オープニング */
+        #loading-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--color-base);
+            z-index: 9999;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transition: opacity 1s var(--easing);
+        }
+
+        #loading-screen img {
+            width: 120px;
+            animation: logoFadeInOut 2.5s var(--easing) forwards;
+        }
+
+        @keyframes logoFadeInOut {
+            0% {
+                opacity: 0;
+                transform: scale(0.95);
+            }
+
+            30%,
+            70% {
+                opacity: 1;
+                transform: scale(1);
+            }
+
+            100% {
+                opacity: 0;
+                transform: scale(1.05);
+            }
+        }
+
+        #loading-screen.finished {
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        /* Hero Section (A案仕様) */
+        .hero {
+            height: 100vh;
+            min-height: 600px;
+            position: relative;
+            background: #000;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .hero-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(rgba(13, 27, 42, 0.5), rgba(13, 27, 42, 0.3)), url('https://images.unsplash.com/photo-1542051841857-5f90071e7989?q=80&w=2070') center/cover;
+            z-index: 1;
+            transform: scale(1.1);
+        }
+
+        .hero-container {
+            position: relative;
+            z-index: 2;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* A案コピー配置 */
+        .hero-copy-wrapper {
+            display: flex;
+            align-items: flex-start;
+            gap: 40px;
+            margin-bottom: 60px;
+            height: 400px;
+        }
+
+        .hero-main-copy {
+            font-family: var(--font-serif);
+            font-size: 56px;
+            color: #fff;
+            line-height: 1.5;
+            text-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            opacity: 0;
+            animation: fadeIn 2s var(--easing) 2.8s forwards;
+        }
+
+        .hero-sub-copy {
+            font-family: var(--font-serif);
+            font-size: 18px;
+            color: rgba(255, 255, 255, 0.9);
+            line-height: 2.2;
+            margin-top: 60px;
+            opacity: 0;
+            animation: fadeIn 2s var(--easing) 3.2s forwards;
+        }
+
+        .hero-actions {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            align-items: center;
+            opacity: 0;
+            animation: fadeInUp 1s var(--easing) 3.8s forwards;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeIn {
+            to {
+                opacity: 1;
+            }
+        }
+
+        .btn-hero-main {
+            display: block;
+            background: rgba(13, 27, 42, 0.8);
+            border: 1px solid var(--color-gold);
+            color: #fff;
+            padding: 20px 60px;
+            text-align: center;
+            font-size: 18px;
+            font-weight: bold;
+            min-width: 320px;
+            transition: 0.3s;
+        }
+
+        .btn-hero-main:hover {
+            background: var(--color-gold);
+            transform: translateY(-3px);
+        }
+
+        .btn-sub-text {
+            display: block;
+            font-size: 11px;
+            color: var(--color-gold);
+            margin-bottom: 5px;
+            font-weight: normal;
+        }
+
+        .btn-hero-main:hover .btn-sub-text {
+            color: #fff;
+        }
+
+        .btn-hero-sub {
+            color: rgba(255, 255, 255, 0.8);
+            font-size: 14px;
+            text-decoration: underline;
+        }
+
+        .btn-hero-sub:hover {
+            color: var(--color-gold);
+        }
+
+        /* その他のセクションCSS（省略せず記述） */
+        section {
+            padding: 100px 0;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 70px;
+        }
+
+        .section-label {
+            font-family: var(--font-en);
+            color: var(--color-gold);
+            font-size: 13px;
+            letter-spacing: 0.2em;
+            display: block;
+            margin-bottom: 16px;
+            font-weight: 700;
+        }
+
+        .section-title {
+            font-size: 32px;
+            line-height: 1.4;
+            font-family: var(--font-serif);
+        }
+
+        .section-desc {
+            margin-top: 20px;
+            font-size: 14px;
+            color: #666;
+        }
+
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 40px;
+        }
+
+        .strength-card {
+            padding: 40px 30px;
+            border: 1px solid #eee;
+            position: relative;
+            background: #fff;
+            transition: 0.4s;
+        }
+
+        .strength-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.05);
+        }
+
+        .strength-num {
+            font-family: var(--font-en);
+            font-size: 50px;
+            color: #f0f0f0;
+            position: absolute;
+            top: 10px;
+            right: 20px;
+            font-weight: 700;
+        }
+
+        .strength-title {
+            font-size: 20px;
+            margin-bottom: 20px;
+            font-family: var(--font-serif);
+            position: relative;
+        }
+
+        .strength-desc {
+            font-size: 14px;
+            color: #666;
+            position: relative;
+        }
+
+        .method {
+            background: #fcfcfc;
+        }
+
+        .method-wrapper {
+            display: flex;
+            justify-content: space-between;
+            gap: 30px;
+        }
+
+        .method-box {
+            background: #fff;
+            border: 1px solid #eee;
+            padding: 40px 30px;
+            width: 32%;
+        }
+
+        .method-icon {
+            width: 50px;
+            height: 50px;
+            border: 1px solid var(--color-gold);
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-bottom: 24px;
+        }
+
+        .icon-label {
+            font-family: var(--font-en);
+            font-size: 10px;
+            background: var(--color-gold);
+            color: #fff;
+            padding: 2px 8px;
+            border-radius: 10px;
+        }
+
+        .method-title {
+            font-size: 18px;
+            margin-bottom: 20px;
+            border-bottom: 2px solid #f0f0f0;
+            padding-bottom: 10px;
+            display: inline-block;
+            font-family: var(--font-serif);
+        }
+
+        .method-list li {
+            font-size: 13px;
+            margin-bottom: 12px;
+            padding-left: 1.5em;
+            position: relative;
+            color: #555;
+        }
+
+        .method-list li::before {
+            content: "✔";
+            color: var(--color-gold);
+            position: absolute;
+            left: 0;
+        }
+
+        .works-item {
+            display: flex;
+            margin-bottom: 80px;
+            background: #fff;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.05);
+        }
+
+        .works-item:nth-child(even) {
+            flex-direction: row-reverse;
+        }
+
+        .works-visual {
+            width: 55%;
+            min-height: 400px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .works-visual img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: 1s;
+        }
+
+        .works-item:hover .works-visual img {
+            transform: scale(1.05);
+        }
+
+        .works-info {
+            width: 45%;
+            padding: 50px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .works-cat {
+            font-family: var(--font-en);
+            font-size: 11px;
+            background: var(--color-main);
+            color: #fff;
+            padding: 4px 12px;
+            display: inline-block;
+            width: fit-content;
+            margin-bottom: 20px;
+        }
+
+        .works-name {
+            font-size: 26px;
+            margin-bottom: 30px;
+            font-family: var(--font-serif);
+        }
+
+        .kpi-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .kpi-box {
+            border-left: 3px solid var(--color-gold);
+            padding-left: 16px;
+        }
+
+        .kpi-value {
+            font-family: var(--font-en);
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--color-main);
+        }
+
+        .kpi-unit {
+            font-size: 14px;
+            font-weight: 400;
+        }
+
+        .kpi-diff {
+            display: block;
+            font-size: 12px;
+            color: var(--color-gold);
+            font-weight: bold;
+            margin-top: 5px;
+        }
+
+        .message {
+            background: var(--color-main);
+            color: #fff;
+        }
+
+        .message-inner {
+            display: flex;
+            align-items: center;
+            gap: 60px;
+        }
+
+        .message-img {
+            width: 40%;
+        }
+
+        .message-img img {
+            width: 100%;
+            filter: grayscale(100%);
+            mix-blend-mode: luminosity;
+        }
+
+        .message-content {
+            width: 60%;
+        }
+
+        .message-title {
+            font-size: 32px;
+            margin-bottom: 30px;
+            font-family: var(--font-serif);
+        }
+
+        .ceo-name {
+            font-family: var(--font-serif);
+            font-size: 24px;
+        }
+
+        .column-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+        }
+
+        .column-img {
+            height: 200px;
+            position: relative;
+            overflow: hidden;
+            margin-bottom: 20px;
+        }
+
+        .column-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: 0.5s;
+        }
+
+        .column-card:hover .column-img img {
+            transform: scale(1.1);
+        }
+
+        .column-cat {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            background: var(--color-main);
+            color: #fff;
+            font-size: 10px;
+            padding: 4px 10px;
+        }
+
+        .column-title {
+            font-size: 16px;
+            font-weight: 700;
+            line-height: 1.6;
+        }
+
+        .more-item {
+            display: none;
+        }
+
+        .more-item.show {
+            display: block;
+            animation: fadeInBottom 0.8s var(--easing) forwards;
+        }
+
+        @keyframes fadeInBottom {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .btn-section {
+            display: inline-block;
+            padding: 12px 40px;
+            border: 1px solid var(--color-main);
+            color: var(--color-main);
+            font-size: 14px;
+            margin-top: 60px;
+            transition: 0.3s;
+        }
+
+        .btn-section:hover {
+            background: var(--color-main);
+            color: #fff;
+        }
+
+        .btn-section.white {
+            border-color: #fff;
+            color: #fff;
+        }
+
+        .btn-section.white:hover {
+            background: #fff;
+            color: var(--color-main);
+        }
+
+        .section-footer {
+            text-align: center;
+        }
+
+        /* Footer */
+        footer {
+            background: #08111a;
+            color: #fff;
+        }
+
+        .cta-box {
+            background: url('https://images.unsplash.com/photo-1629016573197-2a628c62e54c?q=80&w=2070') center/cover;
+            padding: 100px 20px;
+            position: relative;
+            text-align: center;
+        }
+
+        .cta-box::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(13, 27, 42, 0.85);
+        }
+
+        .cta-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        .btn-large {
+            display: inline-block;
+            background: var(--color-gold);
+            color: #fff;
+            padding: 18px 60px;
+            margin-top: 40px;
+            font-size: 16px;
+            transition: 0.3s;
+        }
+
+        .footer-main {
+            padding: 60px 24px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr;
+            gap: 40px;
+        }
+
+        .footer-logo img {
+            width: 150px;
+            margin-bottom: 20px;
+        }
+
+        .footer-nav-list li {
+            margin-bottom: 12px;
+        }
+
+        .footer-nav-list a {
+            font-size: 13px;
+            opacity: 0.7;
+        }
+
+        .sns-icon {
+            width: 32px;
+            height: 32px;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 12px;
+            transition: 0.3s;
+        }
+
+        .sns-icon:hover {
+            background: var(--color-gold);
+            border-color: var(--color-gold);
+        }
+
+        .copyright-area {
+            padding: 20px;
+            text-align: center;
+            font-size: 11px;
+            opacity: 0.4;
+            font-family: var(--font-en);
+        }
+
+        /* Mobile */
+        @media screen and (max-width: 768px) {
+            header {
+                padding: 0 20px;
+            }
+
+            .header-logo img {
+                height: 40px;
+            }
+
+            .nav-menu {
+                position: fixed;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100vh;
+                background: var(--color-main);
+                flex-direction: column;
+                justify-content: center;
+                align-items: center;
+                gap: 40px;
+                z-index: 1050;
+                opacity: 0;
+                visibility: hidden;
+                transition: 0.4s;
+                padding-right: 0;
+            }
+
+            .nav-menu.active {
+                opacity: 1;
+                visibility: visible;
+            }
+
+            .nav-item {
+                margin-left: 0;
+                font-size: 18px;
+                display: block;
+            }
+
+            .btn-cv {
+                margin-left: 0;
+            }
+
+            .hamburger {
+                display: block;
+                position: relative;
+                z-index: 1100;
+                width: 30px;
+                height: 24px;
+                border: none;
+                background: transparent;
+                padding: 0;
+                cursor: pointer;
+            }
+
+            .hamburger span {
+                position: absolute;
+                left: 0;
+                width: 100%;
+                height: 2px;
+                background-color: #fff;
+                transition: 0.4s;
+            }
+
+            .hamburger span:nth-child(1) {
+                top: 0;
+            }
+
+            .hamburger span:nth-child(2) {
+                top: 11px;
+            }
+
+            .hamburger span:nth-child(3) {
+                bottom: 0;
+            }
+
+            .hamburger.active span:nth-child(1) {
+                transform: translateY(11px) rotate(45deg);
+            }
+
+            .hamburger.active span:nth-child(2) {
+                opacity: 0;
+            }
+
+            .hamburger.active span:nth-child(3) {
+                transform: translateY(-11px) rotate(-45deg);
+            }
+
+            .hero-copy-wrapper {
+                flex-direction: column;
+                height: auto;
+                align-items: center;
+                gap: 20px;
+                margin-bottom: 40px;
+            }
+
+            .hero-main-copy {
+                font-size: 36px;
+                height: 300px;
+            }
+
+            .hero-sub-copy {
+                writing-mode: horizontal-tb;
+                margin-top: 0;
+                font-size: 14px;
+            }
+
+            .btn-hero-main {
+                min-width: 280px;
+                padding: 15px 30px;
+                font-size: 15px;
+            }
+
+            .grid-3 {
+                grid-template-columns: 1fr;
+            }
+
+            .method-wrapper {
+                flex-direction: column;
+            }
+
+            .method-box {
+                width: 100%;
+                box-sizing: border-box;
+            }
+
+            .works-item,
+            .works-item:nth-child(even) {
+                flex-direction: column;
+            }
+
+            .works-visual {
+                height: 250px;
+                min-height: auto;
+            }
+
+            .works-info {
+                width: 100%;
+                box-sizing: border-box;
+            }
+
+            .message-inner {
+                flex-direction: column;
+            }
+
+            .message-img,
+            .message-content {
+                width: 100%;
+            }
+
+            .column-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div id="loading-screen"><img src="image_3.png" alt="株式会社 継 KEI Inc."></div>
+
+    <header id="header">
+        <a href="#" class="header-logo"><img src="image_3.png" alt="継 KEI Inc."></a>
+        <button class="hamburger" id="hamburger-btn"><span></span><span></span><span></span></button>
+        <nav class="nav-menu" id="nav-menu">
+            <a href="philosophy.html" class="nav-item">Philosophy<span class="nav-sub">理念</span></a>
+            <a href="service.html" class="nav-item">Service<span class="nav-sub">事業内容</span></a>
+            <a href="works.html" class="nav-item">Works<span class="nav-sub">実績</span></a>
+            <a href="company.html" class="nav-item">Company<span class="nav-sub">会社概要</span></a>
+            <a href="contact.html" class="btn-cv">無料経営診断</a>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <div class="hero-bg" id="hero-bg"></div>
+        <div class="hero-container">
+            <div class="hero-copy-wrapper">
+                <div class="hero-main-copy vertical-text">歴史を、<br>止めるな。</div>
+                <div class="hero-sub-copy vertical-text">その暖簾を、<br>百年先まで守り抜くために。</div>
+            </div>
+            <div class="hero-actions">
+                <a href="contact.html" class="btn-hero-main">
+                    <span class="btn-sub-text">宿の「真の価値」を見つける</span>まずは「伸びしろ」を無料診断する
+                </a>
+                <a href="contact.html" class="btn-hero-sub">60分の無料相談（オンライン可）</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="strength" id="philosophy">
+        <div class="container">
+            <div class="section-header fade-up">
+                <span class="section-label">WHY US</span>
+                <h2 class="section-title">感覚値ではなく、<br>「数字」で宿を再建する。</h2>
+            </div>
+            <div class="grid-3">
+                <div class="strength-card fade-up">
+                    <span class="strength-num">01</span>
+                    <h3 class="strength-title">徹底したPL管理</h3>
+                    <p class="strength-desc">「良いおもてなし」も利益が出なければ続きません。人件費率、原価率を1%単位で見直し、筋肉質な経営体質へ改善します。</p>
+                </div>
+                <div class="strength-card fade-up">
+                    <span class="strength-num">02</span>
+                    <h3 class="strength-title">高単価への転換</h3>
+                    <p class="strength-desc">安売り競争からの脱却。富裕層インバウンドを取り込むための「空間」「体験」を設計し、客単価3倍を実現します。</p>
+                </div>
+                <div class="strength-card fade-up">
+                    <span class="strength-num">03</span>
+                    <h3 class="strength-title">Web集客の自走化</h3>
+                    <p class="strength-desc">OTAの手数料に頼らない。SNSと自社サイトでの直販比率を高め、利益率を最大化させます。</p>
+                </div>
+            </div>
+            <div class="section-footer fade-up"><a href="philosophy.html" class="btn-section">詳しく見る →</a></div>
+        </div>
+    </section>
+
+    <section class="method" id="service">
+        <div class="container">
+            <div class="section-header fade-up">
+                <span class="section-label">OUR METHOD</span>
+                <h2 class="section-title">再生の方程式</h2>
+                <p class="section-desc">感性に頼らない。3つの指標を最適化する独自のフレームワーク「KEI-Triangle」</p>
+            </div>
+            <div class="method-wrapper fade-up">
+                <div class="method-box">
+                    <div class="method-icon"><span class="icon-label">Profit</span></div>
+                    <h3 class="method-title">収益構造の適正化</h3>
+                    <ul class="method-list">
+                        <li>ダイナミックプライシング導入</li>
+                        <li>OTA手数料の削減</li>
+                        <li>F/Lコストの適正化</li>
+                    </ul>
+                </div>
+                <div class="method-box">
+                    <div class="method-icon" style="border-color:var(--color-main);"><span class="icon-label"
+                            style="background:var(--color-main);">Brand</span></div>
+                    <h3 class="method-title">非日常の空間演出</h3>
+                    <ul class="method-list">
+                        <li>地域性を活かしたコンセプト設計</li>
+                        <li>照明・音響・香りのデザイン</li>
+                        <li>インバウンド対応の多言語化</li>
+                    </ul>
+                </div>
+                <div class="method-box">
+                    <div class="method-icon"><span class="icon-label">Human</span></div>
+                    <h3 class="method-title">組織と人の再生</h3>
+                    <ul class="method-list">
+                        <li>マルチタスク化による少人数運営</li>
+                        <li>女将・支配人の意識改革研修</li>
+                        <li>採用ブランディング支援</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="section-footer fade-up"><a href="service.html" class="btn-section">詳しく見る →</a></div>
+        </div>
+    </section>
+
+    <section class="works" id="works">
+        <div class="container">
+            <div class="section-header fade-up">
+                <span class="section-label">CASE STUDY</span>
+                <h2 class="section-title">劇的な改善実績</h2>
+            </div>
+            <div class="works-item fade-up">
+                <div class="works-visual"><img
+                        src="https://images.unsplash.com/photo-1596404285626-d62153549666?q=80&w=2070" alt="事例1"></div>
+                <div class="works-info">
+                    <span class="works-cat">全面リブランディング</span>
+                    <h3 class="works-name">渓谷の隠れ宿 霧幻</h3>
+                    <div class="kpi-grid">
+                        <div class="kpi-box"><span class="kpi-label">客単価 (ADR)</span><span class="kpi-value"><span
+                                    class="counter" data-target="45000">0</span><span
+                                    class="kpi-unit">円</span></span><span class="kpi-diff">↑ Before 12,000円</span></div>
+                        <div class="kpi-box"><span class="kpi-label">営業利益率</span><span class="kpi-value"><span
+                                    class="counter" data-target="35">0</span><span class="kpi-unit">%</span></span><span
+                                class="kpi-diff">↑ Before 赤字(-8%)</span></div>
+                    </div>
+                </div>
+            </div>
+            <div class="works-item fade-up">
+                <div class="works-visual"><img
+                        src="https://images.unsplash.com/photo-1522771753035-4a504276be8c?q=80&w=2070" alt="事例2"></div>
+                <div class="works-info">
+                    <span class="works-cat">事業承継・DX導入</span>
+                    <h3 class="works-name">古民家ホテル 湊</h3>
+                    <div class="kpi-grid">
+                        <div class="kpi-box"><span class="kpi-label">稼働率 (OCC)</span><span class="kpi-value"><span
+                                    class="counter" data-target="92">0</span><span class="kpi-unit">%</span></span><span
+                                class="kpi-diff">↑ Before 45%</span></div>
+                        <div class="kpi-box"><span class="kpi-label">直販比率</span><span class="kpi-value"><span
+                                    class="counter" data-target="65">0</span><span class="kpi-unit">%</span></span><span
+                                class="kpi-diff">↑ Before 5%</span></div>
+                    </div>
+                </div>
+            </div>
+            <div class="section-footer fade-up"><a href="works.html" class="btn-section">詳しく見る →</a></div>
+        </div>
+    </section>
+
+    <section class="message" id="company">
+        <div class="container">
+            <div class="message-inner fade-up">
+                <div class="message-img"><img
+                        src="https://images.unsplash.com/photo-1556157382-97eda2d62296?q=80&w=2070" alt="代表写真"></div>
+                <div class="message-content">
+                    <span class="section-label">REPRESENTATIVE</span>
+                    <h2 class="message-title">日本の「宝」を、<br>経済合理性で守り抜く。</h2>
+                    <p class="message-text">
+                        多くの老舗旅館が、後継者不足と設備の老朽化により、その暖簾を下ろそうとしています。しかし、そこには世界に誇るべき「文化」と、磨けば輝く「資産」が眠っています。<br><br>私たちは、情緒的な精神論だけで経営を語りません。徹底したデータ分析と、現代のニーズに合わせたリブランディングにより、「儲かる宿」へと再生させることこそが、文化を次世代へ継承する唯一の手段だと信じているからです。
+                    </p>
+                    <div class="ceo-sign">
+                        <p class="ceo-role">株式会社 継 代表取締役</p>
+                        <p class="ceo-name">葛城 慶</p>
+                    </div>
+                    <div class="section-footer" style="text-align:left;"><a href="company.html"
+                            class="btn-section white">詳しく見る →</a></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="insights" id="journal-section">
+        <div class="container">
+            <div class="section-header fade-up"><span class="section-label">JOURNAL</span>
+                <h2 class="section-title">知見と発信</h2>
+                <p class="section-desc">宿泊業界の最新トレンドや、再生のノウハウを公開しています。</p>
+            </div>
+            <div class="column-grid">
+                <article class="column-card fade-up"><a href="journal-detail.html?id=1">
+                        <div class="column-img"><img
+                                src="https://images.unsplash.com/photo-1565557623262-b51c2513a641?q=80&w=2071"
+                                alt="Img"><span class="column-cat">STRATEGY</span></div><span
+                            class="column-date">2025.10.20</span>
+                        <h3 class="column-title">「安売り」から脱却するために。老舗旅館が最初に見直すべき3つのコスト構造</h3>
+                    </a></article>
+                <article class="column-card fade-up"><a href="journal-detail.html?id=2">
+                        <div class="column-img"><img
+                                src="https://images.unsplash.com/photo-1551882547-ff40c63fe5fa?q=80&w=2070"
+                                alt="Img"><span class="column-cat">MARKETING</span></div><span
+                            class="column-date">2025.10.12</span>
+                        <h3 class="column-title">インバウンド富裕層は何を求めているか？欧米豪の旅行者が「また来たい」と思う体験の設計論</h3>
+                    </a></article>
+                <article class="column-card fade-up"><a href="journal-detail.html?id=3">
+                        <div class="column-img"><img
+                                src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?q=80&w=1974"
+                                alt="Img"><span class="column-cat">MANAGEMENT</span></div><span
+                            class="column-date">2025.09.28</span>
+                        <h3 class="column-title">【若手経営者向け】銀行融資を成功させる事業計画書の書き方と、金融機関が見ているポイント</h3>
+                    </a></article>
+                <article class="column-card more-item"><a href="journal-detail.html?id=4">
+                        <div class="column-img"><img
+                                src="https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?q=80&w=2000"
+                                alt="Img"><span class="column-cat">DESIGN</span></div><span
+                            class="column-date">2025.09.15</span>
+                        <h3 class="column-title">「映える」だけでは意味がない。リピート率を高めるための客室動線と照明計画の極意</h3>
+                    </a></article>
+                <article class="column-card more-item"><a href="journal-detail.html?id=5">
+                        <div class="column-img"><img
+                                src="https://images.unsplash.com/photo-1559339352-11d035aa65de?q=80&w=1974"
+                                alt="Img"><span class="column-cat">FOOD</span></div><span
+                            class="column-date">2025.09.01</span>
+                        <h3 class="column-title">地域の食文化を武器にする。ガストロノミーツーリズムに対応した夕食メニュー開発フロー</h3>
+                    </a></article>
+                <article class="column-card more-item"><a href="journal-detail.html?id=6">
+                        <div class="column-img"><img
+                                src="https://images.unsplash.com/photo-1574617887702-8a9d15024d26?q=80&w=2070"
+                                alt="Img"><span class="column-cat">DX/IT</span></div><span
+                            class="column-date">2025.08.20</span>
+                        <h3 class="column-title">人手不足を嘆く前に。月額5万円から始められる「旅館DX」おすすめツール5選</h3>
+                    </a></article>
+            </div>
+            <div class="view-more-area fade-up"><button id="view-all-btn" class="btn-section">VIEW ALL JOURNAL
+                    ↓</button></div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="cta-box">
+            <div class="cta-content container">
+                <h2 style="color:#fff; font-size:32px; margin-bottom:20px; font-family:var(--font-serif);">
+                    まだ、諦める必要はありません。</h2>
+                <p>貴館には、磨けば光る原石が必ずあります。<br>まずは無料診断で、その可能性をお伝えさせてください。</p><a href="contact.html"
+                    class="btn-large">無料経営診断に申し込む</a>
+            </div>
+        </div>
+        <div class="footer-main container">
+            <div class="footer-grid">
+                <div class="footer-col-info">
+                    <div class="footer-logo"><img src="image_3.png" alt="継 KEI Inc."></div>
+                    <p class="company-name">株式会社 継（KEI Inc.）</p>
+                    <address class="company-address">〒100-0005<br>東京都千代田区丸の内1-1-1<br>パレスビルディング 5F</address>
+                    <div class="footer-sns"><a href="#" class="sns-icon">X</a><a href="#" class="sns-icon">In</a><a
+                            href="#" class="sns-icon">Fb</a></div>
+                </div>
+                <div class="footer-col-nav">
+                    <h4 class="footer-heading">MENU</h4>
+                    <ul class="footer-nav-list">
+                        <li><a href="philosophy.html">Philosophy (理念)</a></li>
+                        <li><a href="service.html">Service (事業内容)</a></li>
+                        <li><a href="works.html">Works (実績)</a></li>
+                        <li><a href="company.html">Company (会社概要)</a></li>
+                        <li><a href="recruit.html">Recruit (採用情報)</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col-nav">
+                    <h4 class="footer-heading">SUPPORT</h4>
+                    <ul class="footer-nav-list">
+                        <li><a href="contact.html">お問い合わせ</a></li>
+                        <li><a href="privacy.html">プライバシーポリシー</a></li>
+                        <li><a href="sitemap.html">サイトマップ</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        <div class="copyright-area">
+            <p class="copyright">© 2025 KEI Inc. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        const loadingScreen = document.getElementById('loading-screen');
+        if (sessionStorage.getItem('visited')) { loadingScreen.style.display = 'none'; } else { window.addEventListener('load', () => { setTimeout(() => { loadingScreen.classList.add('finished'); sessionStorage.setItem('visited', 'true'); }, 2500); }); }
+
+        const hamburger = document.getElementById('hamburger-btn');
+        const navMenu = document.getElementById('nav-menu');
+        hamburger.addEventListener('click', () => { hamburger.classList.toggle('active'); navMenu.classList.toggle('active'); });
+
+        const observerOptions = { root: null, rootMargin: '0px', threshold: 0.15 };
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                    const counters = entry.target.querySelectorAll('.counter');
+                    if (counters.length > 0) { counters.forEach(counter => { const target = +counter.getAttribute('data-target'); const duration = 2000; const increment = target / (duration / 16); let current = 0; const updateCounter = () => { current += increment; if (current < target) { counter.innerText = Math.ceil(current).toLocaleString(); requestAnimationFrame(updateCounter); } else { counter.innerText = target.toLocaleString(); } }; updateCounter(); }); }
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+        document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+
+        window.addEventListener('scroll', () => { const header = document.getElementById('header'); if (window.scrollY > 50) { header.classList.add('scrolled'); } else { header.classList.remove('scrolled'); } });
+        window.addEventListener('scroll', () => { const scrolled = window.scrollY; const bg = document.getElementById('hero-bg'); if (bg) bg.style.transform = `scale(1.1) translateY(${scrolled * 0.4}px)`; });
+
+        const viewAllBtn = document.getElementById('view-all-btn');
+        const hiddenItems = document.querySelectorAll('.more-item');
+        let isExpanded = false;
+        if (viewAllBtn) {
+            viewAllBtn.addEventListener('click', () => {
+                if (!isExpanded) {
+                    hiddenItems.forEach((item, index) => { item.classList.add('show'); item.style.animationDelay = `${index * 0.1}s`; });
+                    viewAllBtn.innerText = 'CLOSE ↑'; isExpanded = true;
+                } else {
+                    hiddenItems.forEach(item => { item.classList.remove('show'); item.style.animationDelay = '0s'; });
+                    viewAllBtn.innerText = 'VIEW ALL JOURNAL ↓'; isExpanded = false;
+                    document.getElementById('journal-section').scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        }
+    </script>
+</body>
+
+</html>

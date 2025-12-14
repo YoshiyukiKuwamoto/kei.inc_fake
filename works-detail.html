@@ -1,0 +1,633 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>実績詳細 | 株式会社 継</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&family=Shippori+Antique+B1&family=Zen+Old+Mincho:wght@400;700&display=swap"
+        rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <style>
+        /* --- 共通CSS --- */
+        :root {
+            --color-main: #0D1B2A;
+            --color-base: #F5F5F3;
+            --color-accent: #A8A29E;
+            --color-gold: #C5A059;
+            --color-text: #333333;
+            --color-white: #FFFFFF;
+            --font-serif: "Zen Old Mincho", serif;
+            --font-sans: "Shippori Antique B1", sans-serif;
+            --font-en: "Lato", sans-serif;
+            --easing: cubic-bezier(0.25, 1, 0.5, 1);
+            --header-height: 80px;
+        }
+
+        body {
+            background: var(--color-base);
+            color: var(--color-text);
+            font-family: var(--font-sans);
+            margin: 0;
+            line-height: 1.8;
+            letter-spacing: 0.05em;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+            transition: 0.3s;
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+            vertical-align: bottom;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        .fade-up {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 1s var(--easing);
+        }
+
+        .fade-up.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Header */
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            height: var(--header-height);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            background: rgba(13, 27, 42, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 0 40px;
+            box-sizing: border-box;
+        }
+
+        .header-logo img {
+            height: 50px;
+            width: auto;
+        }
+
+        .nav-menu {
+            display: flex;
+            align-items: center;
+        }
+
+        .nav-item {
+            color: #fff;
+            font-family: var(--font-en);
+            font-size: 13px;
+            margin-left: 32px;
+            text-align: center;
+            line-height: 1.2;
+        }
+
+        .nav-item:hover {
+            color: var(--color-gold);
+        }
+
+        .nav-sub {
+            display: block;
+            font-size: 10px;
+            opacity: 0.7;
+            margin-top: 4px;
+            font-family: var(--font-sans);
+        }
+
+        .btn-cv {
+            background: linear-gradient(45deg, var(--color-gold), #D4AF37);
+            color: #fff;
+            padding: 12px 30px;
+            margin-left: 32px;
+            font-size: 13px;
+            border-radius: 2px;
+        }
+
+        .hamburger {
+            display: none;
+        }
+
+        /* --- Works Detail CSS --- */
+        .project-header {
+            padding: 180px 0 80px;
+            text-align: center;
+            background: #fff;
+        }
+
+        .project-cat {
+            display: inline-block;
+            background: var(--color-main);
+            color: #fff;
+            padding: 6px 15px;
+            font-size: 12px;
+            letter-spacing: 0.1em;
+            margin-bottom: 20px;
+        }
+
+        .project-title {
+            font-family: var(--font-serif);
+            font-size: 36px;
+            line-height: 1.4;
+            color: var(--color-main);
+            margin-bottom: 20px;
+        }
+
+        .project-main-img {
+            width: 100%;
+            height: 550px;
+            object-fit: cover;
+            margin-top: 40px;
+        }
+
+        .project-body {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 80px 0;
+        }
+
+        /* Data Table */
+        .project-data {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            background: #fff;
+            padding: 40px;
+            border: 1px solid #eee;
+            margin-bottom: 60px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.03);
+        }
+
+        .data-item dt {
+            font-size: 12px;
+            color: #888;
+            margin-bottom: 5px;
+            font-family: var(--font-en);
+            letter-spacing: 0.1em;
+        }
+
+        .data-item dd {
+            font-size: 16px;
+            font-weight: bold;
+        }
+
+        /* Graph Section */
+        .project-analysis {
+            margin-bottom: 80px;
+            padding: 40px;
+            background: #fff;
+            border: 1px solid #eee;
+        }
+
+        .analysis-title {
+            font-size: 18px;
+            font-family: var(--font-serif);
+            margin-bottom: 20px;
+            text-align: center;
+            color: var(--color-main);
+        }
+
+        .chart-container {
+            position: relative;
+            height: 300px;
+            width: 100%;
+        }
+
+        /* Content Text */
+        .project-desc h2 {
+            font-family: var(--font-serif);
+            font-size: 24px;
+            border-left: 5px solid var(--color-gold);
+            padding-left: 20px;
+            margin-bottom: 30px;
+            color: var(--color-main);
+            margin-top: 60px;
+        }
+
+        .project-desc p {
+            margin-bottom: 30px;
+            text-align: justify;
+            color: #444;
+        }
+
+        .project-desc img {
+            margin: 40px 0;
+            border-radius: 4px;
+            width: 100%;
+            height: auto;
+        }
+
+        .btn-back {
+            display: inline-block;
+            margin-top: 60px;
+            border-bottom: 1px solid #333;
+            padding-bottom: 5px;
+            font-size: 14px;
+            transition: 0.3s;
+        }
+
+        .btn-back:hover {
+            color: var(--color-gold);
+            border-color: var(--color-gold);
+        }
+
+        /* Footer */
+        footer {
+            background: #08111a;
+            color: #fff;
+        }
+
+        .footer-main {
+            padding: 60px 24px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr;
+            gap: 40px;
+        }
+
+        .footer-logo img {
+            width: 150px;
+            margin-bottom: 20px;
+        }
+
+        .footer-nav-list li {
+            margin-bottom: 12px;
+        }
+
+        .footer-nav-list a {
+            font-size: 13px;
+            opacity: 0.7;
+        }
+
+        .footer-nav-list a:hover {
+            opacity: 1;
+            color: var(--color-gold);
+        }
+
+        .copyright-area {
+            padding: 20px;
+            text-align: center;
+            font-size: 11px;
+            opacity: 0.4;
+        }
+
+        /* Mobile */
+        @media screen and (max-width: 768px) {
+            header {
+                padding: 0 20px;
+            }
+
+            .header-logo img {
+                height: 40px;
+            }
+
+            .hamburger {
+                display: block;
+                position: relative;
+                z-index: 1100;
+                width: 30px;
+                height: 24px;
+                border: none;
+                background: transparent;
+                padding: 0;
+            }
+
+            .hamburger span {
+                position: absolute;
+                left: 0;
+                width: 100%;
+                height: 2px;
+                background-color: #fff;
+                transition: 0.4s;
+            }
+
+            .hamburger span:nth-child(1) {
+                top: 0;
+            }
+
+            .hamburger span:nth-child(2) {
+                top: 11px;
+            }
+
+            .hamburger span:nth-child(3) {
+                bottom: 0;
+            }
+
+            .hamburger.active span:nth-child(1) {
+                transform: translateY(11px) rotate(45deg);
+            }
+
+            .hamburger.active span:nth-child(2) {
+                opacity: 0;
+            }
+
+            .hamburger.active span:nth-child(3) {
+                transform: translateY(-11px) rotate(-45deg);
+            }
+
+            .nav-menu {
+                position: fixed;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100vh;
+                background: var(--color-main);
+                flex-direction: column;
+                justify-content: center;
+                align-items: center;
+                gap: 40px;
+                z-index: 1050;
+                opacity: 0;
+                visibility: hidden;
+                transition: 0.4s;
+                padding-right: 0;
+            }
+
+            .nav-menu.active {
+                opacity: 1;
+                visibility: visible;
+            }
+
+            .nav-item {
+                margin-left: 0;
+                font-size: 18px;
+                display: block;
+            }
+
+            .btn-cv {
+                margin-left: 0;
+            }
+
+            .project-title {
+                font-size: 24px;
+            }
+
+            .project-main-img {
+                height: 250px;
+            }
+
+            .project-data {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .chart-container {
+                height: 250px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <a href="index.html" class="header-logo"><img src="image_3.png" alt="継 KEI Inc."></a>
+        <button class="hamburger" id="hamburger-btn"><span></span><span></span><span></span></button>
+        <nav class="nav-menu" id="nav-menu">
+            <a href="philosophy.html" class="nav-item">Philosophy<span class="nav-sub">理念</span></a>
+            <a href="service.html" class="nav-item">Service<span class="nav-sub">事業内容</span></a>
+            <a href="works.html" class="nav-item">Works<span class="nav-sub">実績</span></a>
+            <a href="company.html" class="nav-item">Company<span class="nav-sub">会社概要</span></a>
+            <a href="contact.html" class="btn-cv">無料経営診断</a>
+        </nav>
+    </header>
+
+    <div class="project-header">
+        <div class="container fade-up">
+            <span class="project-cat" id="js-cat">CATEGORY</span>
+            <h1 class="project-title" id="js-title">Project Title</h1>
+            <img src="" alt="Main Visual" class="project-main-img" id="js-img">
+        </div>
+    </div>
+
+    <div class="project-body">
+        <div class="container fade-up">
+            <div class="project-data">
+                <div class="data-item">
+                    <dt>CLIENT</dt>
+                    <dd id="js-client">Client</dd>
+                </div>
+                <div class="data-item">
+                    <dt>LOCATION</dt>
+                    <dd id="js-location">Location</dd>
+                </div>
+                <div class="data-item">
+                    <dt>SCOPE</dt>
+                    <dd id="js-scope">Scope</dd>
+                </div>
+                <div class="data-item">
+                    <dt>RESULT</dt>
+                    <dd id="js-result" style="color:var(--color-gold);">Result</dd>
+                </div>
+            </div>
+
+            <div class="project-analysis fade-up">
+                <h3 class="analysis-title">改善インパクト分析</h3>
+                <div class="chart-container">
+                    <canvas id="impactChart"></canvas>
+                </div>
+            </div>
+
+            <div class="project-desc" id="js-body">
+            </div>
+
+            <div style="text-align:center;">
+                <a href="works.html" class="btn-back">実績一覧に戻る</a>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="footer-main container">
+            <div class="footer-grid">
+                <div>
+                    <div class="footer-logo"><img src="image_3.png" alt="継"></div>
+                    <p style="font-size:14px; font-weight:bold;">株式会社 継（KEI Inc.）</p>
+                    <p style="font-size:13px; opacity:0.7;">〒100-0005 東京都千代田区丸の内1-1-1</p>
+                </div>
+                <div>
+                    <p style="color:var(--color-gold); font-size:12px; margin-bottom:15px; letter-spacing:1px;">MENU</p>
+                    <ul class="footer-nav-list" style="padding:0; list-style:none;">
+                        <li><a href="philosophy.html">Philosophy</a></li>
+                        <li><a href="service.html">Service</a></li>
+                        <li><a href="works.html">Works</a></li>
+                        <li><a href="company.html">Company</a></li>
+                        <li><a href="recruit.html">Recruit</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <p style="color:var(--color-gold); font-size:12px; margin-bottom:15px; letter-spacing:1px;">SUPPORT
+                    </p>
+                    <ul class="footer-nav-list" style="padding:0; list-style:none;">
+                        <li><a href="contact.html">Contact</a></li>
+                        <li><a href="privacy.html">Privacy Policy</a></li>
+                        <li><a href="sitemap.html">Site Map</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        <div class="copyright-area">
+            <p>© 2025 KEI Inc. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Hamburger Menu
+        const hamburger = document.getElementById('hamburger-btn');
+        const navMenu = document.getElementById('nav-menu');
+        hamburger.addEventListener('click', () => { hamburger.classList.toggle('active'); navMenu.classList.toggle('active'); });
+
+        // Scroll Animation
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => { if (entry.isIntersecting) { entry.target.classList.add('active'); } });
+        });
+        document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+
+        // --- Works Data Definition ---
+        const worksData = {
+            1: {
+                cat: "再生コンサルティング",
+                title: "渓谷の隠れ宿 霧幻",
+                img: "https://images.unsplash.com/photo-1596404285626-d62153549666?q=80&w=2070",
+                client: "株式会社 川上観光",
+                location: "神奈川県 箱根",
+                scope: "事業再生 / リブランディング",
+                result: "客単価 370% UP",
+                body: `<h2>「団体客」から「個人富裕層」へ。大胆なターゲット転換。</h2><p>かつては団体客で賑わった大型旅館でしたが、建物の老朽化と旅行スタイルの変化により稼働率が低下していました。私たちは「静寂」を最大の価値と定義し、宴会場を個室ダイニングに改装。さらに露天風呂付き客室を増設することで、高単価な個人客をターゲットに据えました。</p><img src="https://images.unsplash.com/photo-1522771753035-4a504276be8c?q=80&w=2070" alt="内観"><p>結果として、客室数を減らしながらも売上は倍増。スタッフのオペレーションも効率化され、利益率の大幅な改善を実現しました。</p>`,
+                // グラフ用データ
+                chartLabel: '平均客単価 (ADR) の推移',
+                chartLabels: ['Before', 'After'],
+                chartData: [12000, 45000],
+                chartUnit: '円'
+            },
+            2: {
+                cat: "運営受託・DX",
+                title: "古民家ホテル 湊",
+                img: "https://images.unsplash.com/photo-1522771753035-4a504276be8c?q=80&w=2070",
+                client: "湊まちづくり協議会",
+                location: "石川県 金沢",
+                scope: "運営受託 / DX導入",
+                result: "直販比率 65% 達成",
+                body: `<h2>古民家の趣はそのままに、運営は最先端へ。</h2><p>築100年の古民家を宿泊施設として再生。フロント業務を完全無人化し、スマートロックとタブレットチェックインを導入しました。</p>`,
+                // グラフ用データ
+                chartLabel: '稼働率 (Occupancy) の推移',
+                chartLabels: ['Before', 'After'],
+                chartData: [45, 92],
+                chartUnit: '%'
+            },
+            3: {
+                cat: "内装デザイン",
+                title: "料亭 〇〇",
+                img: "https://images.unsplash.com/photo-1561501900-3701fa6a0864?q=80&w=2000",
+                client: "有限会社 〇〇",
+                location: "京都府 祇園",
+                scope: "内装設計 / 照明計画",
+                result: "ミシュラン1つ星獲得支援",
+                body: `<h2>光と影が織りなす、美食の舞台。</h2><p>料理の美しさを最大限に引き出すため、照明計画を一から見直しました。カウンターには樹齢200年の檜を使用し、本物だけが持つ重厚感を演出しています。</p>`,
+                // グラフ用データ
+                chartLabel: '月間売上高の推移',
+                chartLabels: ['Before', 'After'],
+                chartData: [800, 1400],
+                chartUnit: '万円'
+            },
+            // 他のIDはデフォルト処理
+        };
+
+        // --- Render Content & Chart ---
+        window.addEventListener('load', () => {
+            const urlParams = new URLSearchParams(window.location.search);
+            const id = urlParams.get('id') || 1;
+            const data = worksData[id] || worksData[1]; // データがない場合はID:1を表示
+
+            // コンテンツ反映
+            document.getElementById('js-cat').innerText = data.cat;
+            document.getElementById('js-title').innerText = data.title;
+            document.getElementById('js-img').src = data.img;
+            document.getElementById('js-client').innerText = data.client;
+            document.getElementById('js-location').innerText = data.location;
+            document.getElementById('js-scope').innerText = data.scope;
+            document.getElementById('js-result').innerText = data.result;
+            document.getElementById('js-body').innerHTML = data.body;
+
+            // グラフ描画 (Chart.js)
+            const ctx = document.getElementById('impactChart').getContext('2d');
+
+            // グラフの色定義
+            const colorBefore = '#A8A29E'; // グレー
+            const colorAfter = '#0D1B2A';  // 濃藍
+
+            new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: data.chartLabels,
+                    datasets: [{
+                        label: data.chartLabel,
+                        data: data.chartData,
+                        backgroundColor: [colorBefore, colorAfter],
+                        borderRadius: 4,
+                        barPercentage: 0.5,
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { display: false },
+                        tooltip: {
+                            callbacks: {
+                                label: function (context) {
+                                    return context.raw.toLocaleString() + data.chartUnit;
+                                }
+                            }
+                        }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            grid: { color: '#f0f0f0' },
+                            ticks: {
+                                font: { family: "'Lato', sans-serif" }
+                            }
+                        },
+                        x: {
+                            grid: { display: false },
+                            ticks: {
+                                font: { size: 14, weight: 'bold' }
+                            }
+                        }
+                    },
+                    animation: {
+                        duration: 2000,
+                        easing: 'easeOutQuart'
+                    }
+                }
+            });
+        });
+    </script>
+</body>
+
+</html>
