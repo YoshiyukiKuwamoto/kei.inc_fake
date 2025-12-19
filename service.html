@@ -140,7 +140,7 @@
             left: 0;
             width: 100%;
             height: 100%;
-            background: linear-gradient(rgba(13, 27, 42, 0.6), rgba(13, 27, 42, 0.6)), url('https://images.unsplash.com/photo-1542051841857-5f90071e7989?q=80&w=2070');
+            background: linear-gradient(rgba(13, 27, 42, 0.6), rgba(13, 27, 42, 0.6)), url('image/top.webp');
             background-size: cover;
             background-position: center;
             z-index: 0;
@@ -184,6 +184,46 @@
         .page-content {
             padding-bottom: 120px;
         }
+
+        /* --- 以下、インラインから移動・整理したスタイル --- */
+        .service-lead {
+            margin-bottom: 60px;
+        }
+
+        /* サービスカード（各セクションの枠） */
+        .service-card {
+            display: flex;
+            gap: 40px;
+            margin-bottom: 60px;
+            padding: 40px;
+            border: 1px solid #eee;
+            flex-wrap: wrap;
+            background: #fff;
+            /* 背景色を追加 */
+        }
+
+        /* 偶数番目（2つ目）のカードだけ左右反転させる */
+        .service-card:nth-child(even) {
+            flex-direction: row-reverse;
+        }
+
+        .service-img {
+            flex: 1;
+            min-width: 300px;
+        }
+
+        .service-info {
+            flex: 1.5;
+        }
+
+        .service-title {
+            font-size: 20px;
+            font-weight: bold;
+            margin-bottom: 20px;
+            color: var(--color-main);
+        }
+
+        /* ------------------------------------------- */
 
         footer {
             background: #08111a;
@@ -333,7 +373,7 @@
 
 <body>
     <header>
-        <a href="index.html" class="header-logo"><img src="image_3.png" alt="継 KEI Inc."></a>
+        <a href="index.html" class="header-logo"><img src="image/logo.webp" alt="継 KEI Inc."></a>
         <button class="hamburger" id="hamburger-btn"><span></span><span></span><span></span></button>
         <nav class="nav-menu" id="nav-menu">
             <a href="philosophy.html" class="nav-item">Philosophy<span class="nav-sub">理念</span></a>
@@ -355,40 +395,34 @@
 
     <div class="page-content">
         <div class="container fade-up">
-            <p style="margin-bottom:60px;">旅館・ホテルの再生に必要な「戦略」「空間」「運営」の3要素をワンストップで提供します。</p>
+            <p class="service-lead">旅館・ホテルの再生に必要な「戦略」「空間」「運営」の3要素をワンストップで提供します。</p>
 
-            <div
-                style="display:flex; gap:40px; margin-bottom:60px; padding:40px; border:1px solid #eee; flex-wrap:wrap;">
-                <div style="flex:1; min-width:300px;"><img
-                        src="https://images.unsplash.com/photo-1551882547-ff40c63fe5fa" alt="戦略" style="width:100%;">
+            <div class="service-card">
+                <div class="service-img">
+                    <img src="https://placehold.jp/300x200.png" alt="戦略">
                 </div>
-                <div style="flex:1.5;">
-                    <h3 style="font-size:20px; font-weight:bold; margin-bottom:20px; color:var(--color-main);">01.
-                        Concept & Strategy</h3>
+                <div class="service-info">
+                    <h3 class="service-title">01. Concept & Strategy</h3>
                     <p>市場調査、競合分析、ペルソナ設計を行い、「誰に」「何を」「いくらで」売るかを再定義します。PL（損益計算書）の改善シミュレーションまで含めた事業計画を策定します。</p>
                 </div>
             </div>
 
-            <div
-                style="display:flex; gap:40px; margin-bottom:60px; padding:40px; border:1px solid #eee; flex-wrap:wrap; flex-direction:row-reverse;">
-                <div style="flex:1; min-width:300px;"><img
-                        src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0" alt="空間" style="width:100%;">
+            <div class="service-card">
+                <div class="service-img">
+                    <img src="https://placehold.jp/300x200.png" alt="空間">
                 </div>
-                <div style="flex:1.5;">
-                    <h3 style="font-size:20px; font-weight:bold; margin-bottom:20px; color:var(--color-main);">02. Space
-                        Design</h3>
+                <div class="service-info">
+                    <h3 class="service-title">02. Space Design</h3>
                     <p>古さを価値に変えるリノベーション。コストをかけるべき場所と抑える場所を見極め、投資対効果の高い設計を行います。</p>
                 </div>
             </div>
 
-            <div
-                style="display:flex; gap:40px; margin-bottom:60px; padding:40px; border:1px solid #eee; flex-wrap:wrap;">
-                <div style="flex:1; min-width:300px;"><img
-                        src="https://images.unsplash.com/photo-1556910103-1c02745a30bf" alt="運営" style="width:100%;">
+            <div class="service-card">
+                <div class="service-img">
+                    <img src="https://placehold.jp/300x200.png" alt="運営">
                 </div>
-                <div style="flex:1.5;">
-                    <h3 style="font-size:20px; font-weight:bold; margin-bottom:20px; color:var(--color-main);">03.
-                        Operation & DX</h3>
+                <div class="service-info">
+                    <h3 class="service-title">03. Operation & DX</h3>
                     <p>予約システムの刷新、PMSの導入、自動チェックイン機の活用などで業務効率化を推進。生まれた時間を「人によるおもてなし」に充てることで、顧客満足度を向上させます。</p>
                 </div>
             </div>
@@ -399,7 +433,7 @@
         <div class="footer-main container">
             <div class="footer-grid">
                 <div>
-                    <div class="footer-logo"><img src="image_3.png" alt="継"></div>
+                    <div class="footer-logo"><img src="image/logo.webp" alt="継"></div>
                     <p style="font-size:14px; font-weight:bold;">株式会社 継（KEI Inc.）</p>
                     <p style="font-size:13px; opacity:0.7;">〒100-0005 東京都千代田区丸の内1-1-1</p>
                 </div>

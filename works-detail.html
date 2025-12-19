@@ -405,7 +405,7 @@
 
 <body>
     <header>
-        <a href="index.html" class="header-logo"><img src="image_3.png" alt="継 KEI Inc."></a>
+        <a href="index.html" class="header-logo"><img src="image/logo.webp" alt="継 KEI Inc."></a>
         <button class="hamburger" id="hamburger-btn"><span></span><span></span><span></span></button>
         <nav class="nav-menu" id="nav-menu">
             <a href="philosophy.html" class="nav-item">Philosophy<span class="nav-sub">理念</span></a>
@@ -465,7 +465,7 @@
         <div class="footer-main container">
             <div class="footer-grid">
                 <div>
-                    <div class="footer-logo"><img src="image_3.png" alt="継"></div>
+                    <div class="footer-logo"><img src="image/logo.webp" alt="継"></div>
                     <p style="font-size:14px; font-weight:bold;">株式会社 継（KEI Inc.）</p>
                     <p style="font-size:13px; opacity:0.7;">〒100-0005 東京都千代田区丸の内1-1-1</p>
                 </div>
@@ -512,13 +512,12 @@
             1: {
                 cat: "再生コンサルティング",
                 title: "渓谷の隠れ宿 霧幻",
-                img: "https://images.unsplash.com/photo-1596404285626-d62153549666?q=80&w=2070",
+                img: "https://placehold.jp/300x200.png",
                 client: "株式会社 川上観光",
                 location: "神奈川県 箱根",
                 scope: "事業再生 / リブランディング",
                 result: "客単価 370% UP",
                 body: `<h2>「団体客」から「個人富裕層」へ。大胆なターゲット転換。</h2><p>かつては団体客で賑わった大型旅館でしたが、建物の老朽化と旅行スタイルの変化により稼働率が低下していました。私たちは「静寂」を最大の価値と定義し、宴会場を個室ダイニングに改装。さらに露天風呂付き客室を増設することで、高単価な個人客をターゲットに据えました。</p><img src="https://images.unsplash.com/photo-1522771753035-4a504276be8c?q=80&w=2070" alt="内観"><p>結果として、客室数を減らしながらも売上は倍増。スタッフのオペレーションも効率化され、利益率の大幅な改善を実現しました。</p>`,
-                // グラフ用データ
                 chartLabel: '平均客単価 (ADR) の推移',
                 chartLabels: ['Before', 'After'],
                 chartData: [12000, 45000],
@@ -527,13 +526,12 @@
             2: {
                 cat: "運営受託・DX",
                 title: "古民家ホテル 湊",
-                img: "https://images.unsplash.com/photo-1522771753035-4a504276be8c?q=80&w=2070",
+                img: "https://placehold.jp/300x200.png",
                 client: "湊まちづくり協議会",
                 location: "石川県 金沢",
                 scope: "運営受託 / DX導入",
                 result: "直販比率 65% 達成",
                 body: `<h2>古民家の趣はそのままに、運営は最先端へ。</h2><p>築100年の古民家を宿泊施設として再生。フロント業務を完全無人化し、スマートロックとタブレットチェックインを導入しました。</p>`,
-                // グラフ用データ
                 chartLabel: '稼働率 (Occupancy) の推移',
                 chartLabels: ['Before', 'After'],
                 chartData: [45, 92],
@@ -541,29 +539,26 @@
             },
             3: {
                 cat: "内装デザイン",
-                title: "料亭 〇〇",
-                img: "https://images.unsplash.com/photo-1561501900-3701fa6a0864?q=80&w=2000",
-                client: "有限会社 〇〇",
+                title: "料亭 纐纈",
+                img: "https://placehold.jp/300x200.png",
+                client: "有限会社 纐纈",
                 location: "京都府 祇園",
                 scope: "内装設計 / 照明計画",
                 result: "ミシュラン1つ星獲得支援",
                 body: `<h2>光と影が織りなす、美食の舞台。</h2><p>料理の美しさを最大限に引き出すため、照明計画を一から見直しました。カウンターには樹齢200年の檜を使用し、本物だけが持つ重厚感を演出しています。</p>`,
-                // グラフ用データ
                 chartLabel: '月間売上高の推移',
                 chartLabels: ['Before', 'After'],
                 chartData: [800, 1400],
                 chartUnit: '万円'
             },
-            // 他のIDはデフォルト処理
+
         };
 
-        // --- Render Content & Chart ---
         window.addEventListener('load', () => {
             const urlParams = new URLSearchParams(window.location.search);
             const id = urlParams.get('id') || 1;
-            const data = worksData[id] || worksData[1]; // データがない場合はID:1を表示
+            const data = worksData[id] || worksData[1];
 
-            // コンテンツ反映
             document.getElementById('js-cat').innerText = data.cat;
             document.getElementById('js-title').innerText = data.title;
             document.getElementById('js-img').src = data.img;
@@ -573,12 +568,10 @@
             document.getElementById('js-result').innerText = data.result;
             document.getElementById('js-body').innerHTML = data.body;
 
-            // グラフ描画 (Chart.js)
             const ctx = document.getElementById('impactChart').getContext('2d');
 
-            // グラフの色定義
-            const colorBefore = '#A8A29E'; // グレー
-            const colorAfter = '#0D1B2A';  // 濃藍
+            const colorBefore = '#A8A29E';
+            const colorAfter = '#0D1B2A';
 
             new Chart(ctx, {
                 type: 'bar',

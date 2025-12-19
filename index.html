@@ -197,7 +197,7 @@
             left: 0;
             width: 100%;
             height: 100%;
-            background: linear-gradient(rgba(13, 27, 42, 0.5), rgba(13, 27, 42, 0.3)), url('https://images.unsplash.com/photo-1542051841857-5f90071e7989?q=80&w=2070') center/cover;
+            background: linear-gradient(rgba(13, 27, 42, 0.5), rgba(13, 27, 42, 0.3)), url('image/top.webp') center/cover;
             z-index: 1;
             transform: scale(1.1);
         }
@@ -361,12 +361,14 @@
 
         .strength-num {
             font-family: var(--font-en);
-            font-size: 50px;
+            font-size: 70px;
             color: #f0f0f0;
             position: absolute;
-            top: 10px;
-            right: 20px;
+            top: -10px;
+            left: 15px;
             font-weight: 700;
+            z-index: 0;
+            pointer-events: none;
         }
 
         .strength-title {
@@ -426,6 +428,12 @@
             padding-bottom: 10px;
             display: inline-block;
             font-family: var(--font-serif);
+        }
+
+        .method-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
         }
 
         .method-list li {
@@ -708,6 +716,12 @@
             margin-bottom: 20px;
         }
 
+        .footer-nav-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
         .footer-nav-list li {
             margin-bottom: 12px;
         }
@@ -715,23 +729,6 @@
         .footer-nav-list a {
             font-size: 13px;
             opacity: 0.7;
-        }
-
-        .sns-icon {
-            width: 32px;
-            height: 32px;
-            border: 1px solid rgba(255, 255, 255, 0.3);
-            border-radius: 50%;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            font-size: 12px;
-            transition: 0.3s;
-        }
-
-        .sns-icon:hover {
-            background: var(--color-gold);
-            border-color: var(--color-gold);
         }
 
         .copyright-area {
@@ -904,10 +901,10 @@
 </head>
 
 <body>
-    <div id="loading-screen"><img src="image_3.png" alt="株式会社 継 KEI Inc."></div>
+    <div id="loading-screen"><img src="image/logo.webp" alt="株式会社 継 KEI Inc."></div>
 
     <header id="header">
-        <a href="#" class="header-logo"><img src="image_3.png" alt="継 KEI Inc."></a>
+        <a href="#" class="header-logo"><img src="image/logo.webp" alt="継 KEI Inc."></a>
         <button class="hamburger" id="hamburger-btn"><span></span><span></span><span></span></button>
         <nav class="nav-menu" id="nav-menu">
             <a href="philosophy.html" class="nav-item">Philosophy<span class="nav-sub">理念</span></a>
@@ -1009,8 +1006,7 @@
                 <h2 class="section-title">劇的な改善実績</h2>
             </div>
             <div class="works-item fade-up">
-                <div class="works-visual"><img
-                        src="https://images.unsplash.com/photo-1596404285626-d62153549666?q=80&w=2070" alt="事例1"></div>
+                <div class="works-visual"><img src="image/mugen.webp" alt="事例1"></div>
                 <div class="works-info">
                     <span class="works-cat">全面リブランディング</span>
                     <h3 class="works-name">渓谷の隠れ宿 霧幻</h3>
@@ -1025,8 +1021,7 @@
                 </div>
             </div>
             <div class="works-item fade-up">
-                <div class="works-visual"><img
-                        src="https://images.unsplash.com/photo-1522771753035-4a504276be8c?q=80&w=2070" alt="事例2"></div>
+                <div class="works-visual"><img src="image/minato.webp" alt="事例2"></div>
                 <div class="works-info">
                     <span class="works-cat">事業承継・DX導入</span>
                     <h3 class="works-name">古民家ホテル 湊</h3>
@@ -1047,8 +1042,7 @@
     <section class="message" id="company">
         <div class="container">
             <div class="message-inner fade-up">
-                <div class="message-img"><img
-                        src="https://images.unsplash.com/photo-1556157382-97eda2d62296?q=80&w=2070" alt="代表写真"></div>
+                <div class="message-img"><img src="image/ceo.webp" alt="代表写真"></div>
                 <div class="message-content">
                     <span class="section-label">REPRESENTATIVE</span>
                     <h2 class="message-title">日本の「宝」を、<br>経済合理性で守り抜く。</h2>
@@ -1074,45 +1068,33 @@
             </div>
             <div class="column-grid">
                 <article class="column-card fade-up"><a href="journal-detail.html?id=1">
-                        <div class="column-img"><img
-                                src="https://images.unsplash.com/photo-1565557623262-b51c2513a641?q=80&w=2071"
-                                alt="Img"><span class="column-cat">STRATEGY</span></div><span
-                            class="column-date">2025.10.20</span>
+                        <div class="column-img"><img src="https://placehold.jp/300x200.png" alt="Img"><span
+                                class="column-cat">STRATEGY</span></div><span class="column-date">2025.10.20</span>
                         <h3 class="column-title">「安売り」から脱却するために。老舗旅館が最初に見直すべき3つのコスト構造</h3>
                     </a></article>
                 <article class="column-card fade-up"><a href="journal-detail.html?id=2">
-                        <div class="column-img"><img
-                                src="https://images.unsplash.com/photo-1551882547-ff40c63fe5fa?q=80&w=2070"
-                                alt="Img"><span class="column-cat">MARKETING</span></div><span
-                            class="column-date">2025.10.12</span>
+                        <div class="column-img"><img src="https://placehold.jp/300x200.png" alt="Img"><span
+                                class="column-cat">MARKETING</span></div><span class="column-date">2025.10.12</span>
                         <h3 class="column-title">インバウンド富裕層は何を求めているか？欧米豪の旅行者が「また来たい」と思う体験の設計論</h3>
                     </a></article>
                 <article class="column-card fade-up"><a href="journal-detail.html?id=3">
-                        <div class="column-img"><img
-                                src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?q=80&w=1974"
-                                alt="Img"><span class="column-cat">MANAGEMENT</span></div><span
-                            class="column-date">2025.09.28</span>
+                        <div class="column-img"><img src="https://placehold.jp/300x200.png" alt="Img"><span
+                                class="column-cat">MANAGEMENT</span></div><span class="column-date">2025.09.28</span>
                         <h3 class="column-title">【若手経営者向け】銀行融資を成功させる事業計画書の書き方と、金融機関が見ているポイント</h3>
                     </a></article>
                 <article class="column-card more-item"><a href="journal-detail.html?id=4">
-                        <div class="column-img"><img
-                                src="https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?q=80&w=2000"
-                                alt="Img"><span class="column-cat">DESIGN</span></div><span
-                            class="column-date">2025.09.15</span>
+                        <div class="column-img"><img src="https://placehold.jp/300x200.png" alt="Img"><span
+                                class="column-cat">DESIGN</span></div><span class="column-date">2025.09.15</span>
                         <h3 class="column-title">「映える」だけでは意味がない。リピート率を高めるための客室動線と照明計画の極意</h3>
                     </a></article>
                 <article class="column-card more-item"><a href="journal-detail.html?id=5">
-                        <div class="column-img"><img
-                                src="https://images.unsplash.com/photo-1559339352-11d035aa65de?q=80&w=1974"
-                                alt="Img"><span class="column-cat">FOOD</span></div><span
-                            class="column-date">2025.09.01</span>
+                        <div class="column-img"><img src="https://placehold.jp/300x200.png" alt="Img"><span
+                                class="column-cat">FOOD</span></div><span class="column-date">2025.09.01</span>
                         <h3 class="column-title">地域の食文化を武器にする。ガストロノミーツーリズムに対応した夕食メニュー開発フロー</h3>
                     </a></article>
                 <article class="column-card more-item"><a href="journal-detail.html?id=6">
-                        <div class="column-img"><img
-                                src="https://images.unsplash.com/photo-1574617887702-8a9d15024d26?q=80&w=2070"
-                                alt="Img"><span class="column-cat">DX/IT</span></div><span
-                            class="column-date">2025.08.20</span>
+                        <div class="column-img"><img src="https://placehold.jp/300x200.png" alt="Img"><span
+                                class="column-cat">DX/IT</span></div><span class="column-date">2025.08.20</span>
                         <h3 class="column-title">人手不足を嘆く前に。月額5万円から始められる「旅館DX」おすすめツール5選</h3>
                     </a></article>
             </div>
@@ -1133,11 +1115,9 @@
         <div class="footer-main container">
             <div class="footer-grid">
                 <div class="footer-col-info">
-                    <div class="footer-logo"><img src="image_3.png" alt="継 KEI Inc."></div>
+                    <div class="footer-logo"><img src="image/logo.webp" alt="継 KEI Inc."></div>
                     <p class="company-name">株式会社 継（KEI Inc.）</p>
                     <address class="company-address">〒100-0005<br>東京都千代田区丸の内1-1-1<br>パレスビルディング 5F</address>
-                    <div class="footer-sns"><a href="#" class="sns-icon">X</a><a href="#" class="sns-icon">In</a><a
-                            href="#" class="sns-icon">Fb</a></div>
                 </div>
                 <div class="footer-col-nav">
                     <h4 class="footer-heading">MENU</h4>
